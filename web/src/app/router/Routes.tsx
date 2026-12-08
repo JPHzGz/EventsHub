@@ -4,6 +4,7 @@ import HomePage from "../../features/home/HomePage";
 import EventDashboard from "../../features/events/dashboard/EventDashboard";
 import EventForm from "../../features/events/form/EventForm";
 import EventDetailsPage from "../../features/events/details/EventDetailsPage";
+import Counter from "../../features/counter/Counter";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +30,10 @@ export const router = createBrowserRouter([
       {
         path: "manage/:id",
         element: <EventForm key="manage" />,
+      },
+      {
+        path: "counter",
+        element: <Counter key="counter" />,
       },
     ],
   },

@@ -35,6 +35,7 @@ export default function NavBar() {
             <MenuList disablePadding sx={{ display: "flex" }}>
               <MenuItemLink to="/events">Events</MenuItemLink>
               <MenuItemLink to="/createEvent">Create Event</MenuItemLink>
+              <MenuItemLink to="/counter">Counter</MenuItemLink>
             </MenuList>
             User Menu
           </Toolbar>
