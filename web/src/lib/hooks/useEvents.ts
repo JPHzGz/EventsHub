@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import agent from "../api/agents";
+import { useLocation } from "react-router";
 
 export const useEvents = (id?: string) => {
   const queryClient = useQueryClient();
+  const location = useLocation();
 
   const { data: events, isPending } = useQuery({
     queryKey: ["events"],
@@ -10,6 +12,7 @@ export const useEvents = (id?: string) => {
       const res = await agent.get<AppEvent[]>("/events");
       return res.data;
     },
+    enabled: !id && location.pathname === "/events",
   });
 
   const { data: event, isLoading } = useQuery({
